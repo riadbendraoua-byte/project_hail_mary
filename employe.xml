@@ -5,7 +5,7 @@
     <adresseelec>riad</adresseelec>
     <service>informatique</service>
     <datedecrea>01/02/2007</datedecrea>
-    <statut>active</statut>
+    <statut>disactive</statut>
   </utilisateur>
   <utilisateur>
     <identifient>02</identifient>

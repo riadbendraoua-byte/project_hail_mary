@@ -7,14 +7,13 @@ class utilisateur :
         self.datedecrea=datedecrea
         self.statut=statut
 import xml.etree.ElementTree as et
-import tkinter as tk
+import tkinter as tk 
 from tkinter import ttk
 bgc = "#14213d"
 window = tk.Tk()
 window.title("application de gestion des comptes de system informatique")
 window.geometry("1600x1000")
 window.configure(bg=bgc)
-style = ttk.Style(window)
 frame1 = tk.Frame(window,bg="black")#menu
 frame2 = tk.Frame(window)#mili
 frame3 = tk.Frame(window)#bottom
@@ -44,11 +43,11 @@ def viderframe (frame):
           w.destroy()
 def afficheusers ():
     viderframe(frame3)
-    tk.Label(frame3,text="les utilisateurs :",font=("Google Sans",30),bg=bgc,fg=forbutt).pack(pady=(0,20))
+    tk.Label(frame3,text="les utilisateurs :",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,20))
     for per in l :
             texti = f"utlisateur : {per.name} se identifient : {per.id} travaille dans le service {per.service} creer ce compte le {per.datedecrea} ce statut {per.statut}"
             tk.Label(frame3,text=texti,bg=bgc,fg=forbutt,font=("Google Sans",14)).pack(side="top",pady=(0,20),fill="both")
-    tk.Label(frame3,text="cest tout",bg=bgc,fg=forbutt).pack(pady=(0,200))
+    tk.Label(frame3,text="cest tout",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,200))
 
 def rechercherid ():
     viderframe(frame3)
@@ -61,20 +60,20 @@ def rechercherid ():
             if per.id == str(idk) :
                 texti = f"name {per.name} id {per.id} service {per.service} date de creation {per.datedecrea}statut {per.statut}"
                 tk.Label(frame3,text=texti,fg=forbutt,bg=bgc,font=("Google Sans",14)).pack(pady=(0,20))
-        tk.Label(frame3,text="cest tout",bg=bgc,fg=forbutt).pack(pady=(0,200))
-    tk.Label(frame3,bg=bgc,fg=forbutt,text="donne un id").pack(pady=(0,20))
+        tk.Label(frame3,text="cest tout",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,200))
+    tk.Label(frame3,bg=bgc,font=("Google Sans",14),fg=forbutt,text="donne un id").pack(pady=(0,20))
     ent=tk.Entry(frame3,width=30)
     ent.pack(fill="both",side="top",pady=(0,10))
-    tk.Button(frame3,bg=futc,fg=forbutt,activebackground=butc,activeforeground=forbutt,text="valider",command=valid).pack(pady=(0,250))
+    tk.Button(frame3,bg=futc,fg=forbutt,font=("Google Sans",14),activebackground=butc,activeforeground=forbutt,text="valider",command=valid).pack(pady=(0,250))
         
 def recherchservice ():
         viderframe(frame3)
         tk.Label(frame3,text="recherch par service :",font=("Google Sans",30),bg=bgc,fg=forbutt).pack(pady=(0,20))
         service = tk.StringVar(value="informatique")
-        tk.Radiobutton(frame3,text="informatique",bg=bgc,fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,border=None,variable=service,value="informatique").pack(pady=(0,0),anchor="w")
-        tk.Radiobutton(frame3,text="comptabilite",bg=bgc,fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="comptabilite").pack(pady=(0,0),anchor="w")
-        tk.Radiobutton(frame3,text="ressource humain",bg=bgc,fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="ressorchumain").pack(pady=(0,0),anchor="w")
-        tk.Radiobutton(frame3,text="adminstration",bg=bgc,fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="admenistration").pack(pady=(0,100),anchor="w")
+        tk.Radiobutton(frame3,text="informatique",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,border=None,variable=service,value="informatique").pack(pady=(0,0),anchor="w")
+        tk.Radiobutton(frame3,text="comptabilite",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="comptabilite").pack(pady=(0,0),anchor="w")
+        tk.Radiobutton(frame3,text="ressource humain",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="ressorchumain").pack(pady=(0,0),anchor="w")
+        tk.Radiobutton(frame3,text="adminstration",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="admenistration").pack(pady=(0,100),anchor="w")
         def valid ():
              viderframe(frame3)
              vleur = service.get()
@@ -82,9 +81,9 @@ def recherchservice ():
              for per in l :
                   if per.service == vleur :
                        texti = f"name {per.name} et se identifient est {per.id}"
-                       tk.Label(frame3,text=texti,bg=bgc,fg=forbutt,font=("Google Sans",14)).pack(pady=(0,20))
-             tk.Label(frame3,text="cest tout",bg=bgc,fg=forbutt).pack(pady=(0,200))
-        tk.Button(frame3,text="recherche",bg=futc,fg=forbutt,activebackground=butc,activeforeground=forbutt,command=valid).pack(pady=(0,100))
+                       tk.Label(frame3,text=texti,bg=bgc,font=("Google Sans",14),fg=forbutt).pack(pady=(0,20))
+             tk.Label(frame3,text="cest tout",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,200))
+        tk.Button(frame3,text="recherche",bg=futc,font=("Google Sans",14),fg=forbutt,activebackground=butc,activeforeground=forbutt,command=valid).pack(pady=(0,100))
 def affichbloc ():
     viderframe(frame3)
     for per in l :
@@ -125,14 +124,36 @@ def numberofdeffadress ():
 def statics ():
      viderframe(frame3)
      liu = numbyser() 
-     tk.Label(frame3,text="statistques :",font=("Google Sans",30),bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre des utilisateurs de service informatique est :{liu[0]}",bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre des utilisateurs de service comptabilite est :{liu[1]}",bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre des utilisateurs de service ressources humain est :{liu[2]}",bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre des utilisateurs de service administration est :{liu[3]}",bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre total des utilisateurs est : {numberdeutil()}",bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre des utilisateurs active est :{numberactive()}",bg=bgc,fg=forbutt).pack(pady=(0,20))
-     tk.Label(frame3,text=f"le nombre des adresses electronics differente est :{numberofdeffadress()}",bg=bgc,fg=forbutt).pack(pady=(0,100))
+     tk.Label(frame3,text="statistques :",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,20))    
+     tk.Label(frame3,text=f"le nombre des utilisateurs de service informatique est :{liu[0]}",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,20))
+     tk.Label(frame3,text=f"le nombre des utilisateurs de service comptabilite est :{liu[1]}",bg=bgc,font=("Google Sans",14),fg=forbutt).pack(pady=(0,20))
+     tk.Label(frame3,text=f"le nombre des utilisateurs de service ressources humain est :{liu[2]}",bg=bgc,font=("Google Sans",14),fg=forbutt).pack(pady=(0,20))
+     tk.Label(frame3,text=f"le nombre des utilisateurs de service administration est :{liu[3]}",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,20))
+     tk.Label(frame3,text=f"le nombre total des utilisateurs est : {numberdeutil()}",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,20))
+     tk.Label(frame3,text=f"le nombre des utilisateurs active est :{numberactive()}",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,20))
+     tk.Label(frame3,text=f"le nombre des adresses electronics differente est :{numberofdeffadress()}",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,100))
+def ajoutuser ():
+     viderframe(frame3)
+     tk.Label(frame3,text="entree les informations",fg=forbutt,bg=bgc,activebackground=butc,activeforeground=butc,font=("Google Sans",20)).pack()
+     tk.Label(frame3,text="le nom",fg=forbutt,bg=bgc,activebackground=butc,activeforeground=butc,font=("Google Sans",14)).pack()
+     ent=tk.Entry(frame3,width=30)
+     ent.pack(fill="both",side="top",pady=(0,0))
+     tk.Label(frame3,text="adresse electronic",fg=forbutt,bg=bgc,activebackground=butc,activeforeground=butc,font=("Google Sans",14)).pack()
+     ent=tk.Entry(frame3,width=30)
+     ent.pack(fill="both",side="top",pady=(0,0))
+     tk.Label(frame3,text="recherch par service :",font=("Google Sans",30),bg=bgc,fg=forbutt).pack(pady=(0,0))
+     service = tk.StringVar(value="informatique")
+     tk.Radiobutton(frame3,text="informatique",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,border=None,variable=service,value="informatique").pack(pady=(0,0),anchor="w")
+     tk.Radiobutton(frame3,text="comptabilite",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="comptabilite").pack(pady=(0,0),anchor="w")
+     tk.Radiobutton(frame3,text="ressource humain",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="ressorchumain").pack(pady=(0,0),anchor="w")
+     tk.Radiobutton(frame3,text="adminstration",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="admenistration").pack(pady=(0,10),anchor="w")
+     tk.Label(frame3, text="statut :",bg=bgc,fg=forbutt,font=("Google Sans", 14)).pack()
+
+     comb = tk.StringVar()
+     combo = ttk.Combobox(frame3, textvariable=comb, font=("Google Sans", 14),state="readonly", values=["active", "disactive","bloques"])
+     combo.current(0)
+     combo.pack(pady=(0, 10))
+             
 def changestatut ():
     def valid():
         ident = str(ent.get())
@@ -141,18 +162,18 @@ def changestatut ():
             if per.id == ident:
                 per.statut = stat
         viderframe(frame3)
-        tk.Label(frame3, text="procedure terminer , clicker sur button sauvegarder pour sauvgarder dans xml",bg=bgc,fg=forbutt,font=("Google Sans",20)).pack(pady=(0, 250))
+        tk.Label(frame3, text="procedure terminer , clicker sur button sauvegarder pour sauvgarder dans xml",bg=bgc,font=("Google Sans",14),fg=forbutt).pack(pady=(0, 250))
     viderframe(frame3)
     tk.Label(frame3,text="changement du statut :",bg=bgc,fg=forbutt,font=("Google Sans",30)).grid(row=0,column=0,columnspan=2,pady=(0,50))
     comb = tk.StringVar()
-    combo = ttk.Combobox(frame3,textvariable=comb,state="readonly",values=["active","disactive","bloques"])
+    combo = ttk.Combobox(frame3,textvariable=comb,font=("Google Sans",14),state="readonly",values=["active","disactive","bloques"])
     combo.current(0)
-    tk.Label(frame3,text="detect le statut",bg=bgc,fg=forbutt).grid(row=1,column=0,sticky="w",padx=10)
-    tk.Label(frame3,text="entree le identifient",bg=bgc,fg=forbutt).grid(row=1,column=1,sticky="w",padx=10)
+    tk.Label(frame3,text="detect le statut",font=("Google Sans",14),bg=bgc,fg=forbutt).grid(row=1,column=0,sticky="w",padx=10)
+    tk.Label(frame3,text="entree le identifient",font=("Google Sans",14),bg=bgc,fg=forbutt).grid(row=1,column=1,sticky="w",padx=10)
     combo.grid(row=2,column=0,padx=10,pady=5,sticky="ew")
-    ent = tk.Entry(frame3,width="30")
+    ent = tk.Entry(frame3,font=("Google Sans",14),width="30")
     ent.grid(row=2,column=1,padx=10,pady=5,sticky="ew")
-    tk.Button(frame3,text="valider",bg=futc,activeforeground=forbutt,activebackground=butc,command=valid,fg=forbutt).grid(row=3,column=0,columnspan=2,pady=(5,250))
+    tk.Button(frame3,text="valider",bg=futc,font=("Google Sans",14),activeforeground=forbutt,activebackground=butc,command=valid,fg=forbutt).grid(row=3,column=0,columnspan=2,pady=(5,250))
 
 def sauvegarder ():
      viderframe(frame3)
@@ -165,18 +186,20 @@ def sauvegarder ():
                     pert.find("statut").text=per.statut
      et.indent(utilisateurs)
      et.ElementTree(utilisateurs).write("employe.xml",encoding="utf-8")
-     tk.Label(frame3,text="les changement sont effuctuer succevement aux xml , clicker quitter our quitter ou limport quelle button ",font=("Google Sans",16),bg=bgc,fg=forbutt).pack(pady=(0,250))
+     tk.Label(frame3,font=("Google Sans",14),text="les changement sont effuctuer succevement aux xml , clicker quitter our quitter ou limport quelle button ",bg=bgc,fg=forbutt).pack(pady=(0,250))
 butc="#d94f1a"
 futc="#f97316"
 forbutt = "#f6f3ec"
-butt1=tk.Button(frame2,text="afficher les utilisateurs",activeforeground=forbutt,font=("Google Sans",14),fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=afficheusers)
-butt2 =tk.Button(frame2,text="rechrcher par id",activeforeground=forbutt,fg=forbutt,font=("Google Sans",14),activebackground=butc,bg=futc,relief="flat",command=rechercherid)
-butt3 =tk.Button(frame2,text="rechrcher par services",activeforeground=forbutt,fg=forbutt,font=("Google Sans",14),activebackground=butc,bg=futc,relief="flat",command=recherchservice)
-butt4 =tk.Button(frame2,text="afficher les comptes bloques",activeforeground=forbutt,fg=forbutt,font=("Google Sans",14),activebackground=butc,bg=futc,relief="flat",command=affichbloc)
-butt5 =tk.Button(frame2,text="afficher les statistiques",activeforeground=forbutt,fg=forbutt,font=("Google Sans",14),activebackground=butc,bg=futc,relief="flat",command=statics)
-butt6 =tk.Button(frame2,text="modifier le statut dun compte",activeforeground=forbutt,fg=forbutt,font=("Google Sans",14),activebackground=butc,bg=futc,relief="flat",command=changestatut)
-butt7 =tk.Button(frame2,text="sauvegarder",bg=futc,activeforeground=forbutt,font=("Google Sans",14),fg=forbutt,activebackground="green",relief="flat",command=sauvegarder)
-butt8 =tk.Button(frame2,text="quitter",bg=futc,activeforeground=forbutt,fg=forbutt,font=("Google Sans",14),activebackground="red",command=window.destroy,relief="flat")
+butt1=tk.Button(frame2,text="afficher les utilisateurs",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=afficheusers)
+butt2 =tk.Button(frame2,text="rechrcher par id",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=rechercherid)
+butt3 =tk.Button(frame2,text="rechrcher par services",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=recherchservice)
+butt4 =tk.Button(frame2,text="afficher les comptes bloques",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=affichbloc)
+butt5 =tk.Button(frame2,text="afficher les statistiques",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=statics)
+butt6 =tk.Button(frame2,text="modifier le statut dun compte",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=changestatut)
+butt7 =tk.Button(frame2,text="sauvegarder",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="green",relief="flat",command=sauvegarder)
+butt8 =tk.Button(frame2,text="quitter",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="red",command=window.destroy,relief="flat")
+butt9 = tk.Button(frame2,text="ajouter utilisateur",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="red",command=ajoutuser,relief="flat")
+butt10 = tk.Button(frame2,text="supprimer utilisateur",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="red",relief="flat")
 frame3.configure(bg=bgc)
 butt1.grid(row=0,column=0,ipadx="90",ipady="40",sticky="w,e,n,s")
 butt2.grid(row=0,column=1,ipadx="90",ipady="40",sticky="w,e,n,s")
@@ -186,5 +209,7 @@ butt5.grid(row=2,column=0,ipadx="90",ipady="40",sticky="w,e,n,s")
 butt6.grid(row=2,column=1,ipadx="90",ipady="40",sticky="w,e,n,s")
 butt7.grid(row=3,column=0,ipadx="90",ipady="40",sticky="w,e,n,s")
 butt8.grid(row=3,column=1,ipadx="90",ipady="40",sticky="w,e,n,s")
-window.mainloop()
+butt9.grid(row=4,column=0,ipadx="90",ipady="40",sticky="w,e,n,s")
+butt10.grid(row=4,column=1,ipadx="90",ipady="40",sticky="w,e,n,s")
 
+window.mainloop()
