@@ -7,8 +7,11 @@ class utilisateur :
         self.datedecrea=datedecrea
         self.statut=statut
 import xml.etree.ElementTree as et
+import random as ree
 import tkinter as tk 
+from datetime import datetime,date,timedelta
 from tkinter import ttk
+import project
 bgc = "#14213d"
 window = tk.Tk()
 window.title("application de gestion des comptes de system informatique")
@@ -73,7 +76,7 @@ def recherchservice ():
         tk.Radiobutton(frame3,text="informatique",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,border=None,variable=service,value="informatique").pack(pady=(0,0),anchor="w")
         tk.Radiobutton(frame3,text="comptabilite",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="comptabilite").pack(pady=(0,0),anchor="w")
         tk.Radiobutton(frame3,text="ressource humain",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="ressorchumain").pack(pady=(0,0),anchor="w")
-        tk.Radiobutton(frame3,text="adminstration",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="admenistration").pack(pady=(0,100),anchor="w")
+        tk.Radiobutton(frame3,text="administration",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="administration").pack(pady=(0,100),anchor="w")
         def valid ():
              viderframe(frame3)
              vleur = service.get()
@@ -134,14 +137,28 @@ def statics ():
      tk.Label(frame3,text=f"le nombre des adresses electronics differente est :{numberofdeffadress()}",font=("Google Sans",14),bg=bgc,fg=forbutt).pack(pady=(0,100))
 def ajoutuser ():
      viderframe(frame3)
+     def valid ():
+          viderframe(frame3)
+          tk.Label(frame3,text="procedure terminer",font=("Google Sans",20),bg=bgc,fg=forbutt).pack(pady=(0,200))
+          nom = str(ent.get())
+          adr = str(ent1.get())
+          ser=str(service.get())
+          stat = str(combo.get())
+          id = str(ree.randint())
+          date = f"{datetime.year}/{datetime.month}/{datetime.day}"
+          u1 = utilisateur (id,nom,adr,ser,date,stat)
+          project.adduser(u1)
+          tk.Label(frame3,text="utilisateur ajoutees",font=("Google Sans",20),bg=bgc,fg=forbutt).pack(pady=(0,200))
+         
+          et.ElementTree(utilisateurs).write("employe.xml",encoding="utf-8")
      tk.Label(frame3,text="entree les informations",fg=forbutt,bg=bgc,activebackground=butc,activeforeground=butc,font=("Google Sans",20)).pack()
      tk.Label(frame3,text="le nom",fg=forbutt,bg=bgc,activebackground=butc,activeforeground=butc,font=("Google Sans",14)).pack()
      ent=tk.Entry(frame3,width=30)
      ent.pack(fill="both",side="top",pady=(0,0))
      tk.Label(frame3,text="adresse electronic",fg=forbutt,bg=bgc,activebackground=butc,activeforeground=butc,font=("Google Sans",14)).pack()
-     ent=tk.Entry(frame3,width=30)
-     ent.pack(fill="both",side="top",pady=(0,0))
-     tk.Label(frame3,text="recherch par service :",font=("Google Sans",30),bg=bgc,fg=forbutt).pack(pady=(0,0))
+     ent1=tk.Entry(frame3,width=30)
+     ent1.pack(fill="both",side="top",pady=(0,0))
+     tk.Label(frame3,text="choisir le service",font=("Google Sans",30),bg=bgc,fg=forbutt).pack(pady=(0,0))
      service = tk.StringVar(value="informatique")
      tk.Radiobutton(frame3,text="informatique",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,border=None,variable=service,value="informatique").pack(pady=(0,0),anchor="w")
      tk.Radiobutton(frame3,text="comptabilite",bg=bgc,font=("Google Sans",14),fg=forbutt,activeforeground=forbutt,highlightthickness=0,bd=0,activebackground=bgc,variable=service,value="comptabilite").pack(pady=(0,0),anchor="w")
@@ -153,6 +170,8 @@ def ajoutuser ():
      combo = ttk.Combobox(frame3, textvariable=comb, font=("Google Sans", 14),state="readonly", values=["active", "disactive","bloques"])
      combo.current(0)
      combo.pack(pady=(0, 10))
+     tk.Button(frame3,text="recherche",bg=futc,font=("Google Sans",14),fg=forbutt,activebackground=butc,activeforeground=forbutt,command=valid).pack(pady=(0,10))
+
              
 def changestatut ():
     def valid():
@@ -174,6 +193,7 @@ def changestatut ():
     ent = tk.Entry(frame3,font=("Google Sans",14),width="30")
     ent.grid(row=2,column=1,padx=10,pady=5,sticky="ew")
     tk.Button(frame3,text="valider",bg=futc,font=("Google Sans",14),activeforeground=forbutt,activebackground=butc,command=valid,fg=forbutt).grid(row=3,column=0,columnspan=2,pady=(5,250))
+
 
 def sauvegarder ():
      viderframe(frame3)
@@ -198,7 +218,7 @@ butt5 =tk.Button(frame2,text="afficher les statistiques",font=("Google Sans",14)
 butt6 =tk.Button(frame2,text="modifier le statut dun compte",font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground=butc,bg=futc,relief="flat",command=changestatut)
 butt7 =tk.Button(frame2,text="sauvegarder",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="green",relief="flat",command=sauvegarder)
 butt8 =tk.Button(frame2,text="quitter",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="red",command=window.destroy,relief="flat")
-butt9 = tk.Button(frame2,text="ajouter utilisateur",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="red",command=ajoutuser,relief="flat")
+butt9 = tk.Button(frame2,text="ajouter utilisateur",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="green",command=ajoutuser,relief="flat")
 butt10 = tk.Button(frame2,text="supprimer utilisateur",bg=futc,font=("Google Sans",14),activeforeground=forbutt,fg=forbutt,activebackground="red",relief="flat")
 frame3.configure(bg=bgc)
 butt1.grid(row=0,column=0,ipadx="90",ipady="40",sticky="w,e,n,s")

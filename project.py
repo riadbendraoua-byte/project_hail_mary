@@ -14,10 +14,10 @@ def adduser (usr):
     utilisateur = et.SubElement(utilisateurs,"utilisateur")
     et.SubElement(utilisateur,"identifient").text=usr.id
     et.SubElement(utilisateur,"name").text=usr.name
-    et.SubElement(utilisateur,"adresseelec").text=usr.name
+    et.SubElement(utilisateur,"adresseelec").text=usr.adresse
     et.SubElement(utilisateur,"service").text=usr.service
     et.SubElement(utilisateur,"datedecrea").text=usr.date
-    et.SubElement(utilisateur,"statut").text=usr.date
+    et.SubElement(utilisateur,"statut").text=usr.statut
     et.indent(utilisateurs)
     et.ElementTree(utilisateurs).write("employe.xml",encoding="utf-8")
 #aficher tout les utilisateur
